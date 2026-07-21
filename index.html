@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>St. Jude International School | Awwwards-Tier Educational Excellence</title>
+  <meta name="description" content="An international institution fostering global leadership through IB & Cambridge curricula with world-class facilities and empathetic guidance.">
+  
+  <!-- Premium Typography: Plus Jakarta Sans & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Viewport Scroll Progress Bar -->
+  <div id="scrollProgress" class="scroll-progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+
+  <!-- Custom Lagging Magnetic Cursor -->
+  <div id="customCursor" class="custom-cursor hidden-mobile"></div>
+  <div id="customCursorFollower" class="custom-cursor-follower hidden-mobile"></div>
+
+  <!-- Global Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Loading Screen Overlay -->
+  <div id="loader" class="loader-overlay">
+    <div class="loader-content">
+      <div class="loader-spinner"></div>
+      <span class="loader-brand">St. Jude</span>
+      <p class="loader-text">Loading Excellence...</p>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="brand-logo magnetic-target" data-nav="home">
+        <div class="brand-icon-wrapper">
+          <i class="fa-solid fa-shield-halved brand-icon"></i>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">St. Jude</span>
+          <span class="brand-tag">International School</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks" role="navigation" aria-label="Main Navigation">
+        <a href="#home" class="nav-item active" data-nav="home">Home</a>
+        <a href="#about" class="nav-item" data-nav="about">About Us</a>
+        
+        <!-- Animated Dropdown -->
+        <div class="nav-dropdown-wrapper">
+          <a href="#academics" class="nav-item dropdown-toggle" data-nav="academics" aria-haspopup="true" aria-expanded="false">
+            Academics <i class="fa-solid fa-chevron-down dropdown-icon"></i>
+          </a>
+          <div class="nav-dropdown glass-card" role="menu">
+            <a href="#academics" class="dropdown-item" data-nav="academics" data-filter-acc="pyp"><i class="fa-solid fa-seedling"></i> Primary Years (PYP)</a>
+            <a href="#academics" class="dropdown-item" data-nav="academics" data-filter-acc="myp"><i class="fa-solid fa-compass"></i> Middle Years (MYP)</a>
+            <a href="#academics" class="dropdown-item" data-nav="academics" data-filter-acc="ib"><i class="fa-solid fa-graduation-cap"></i> IB Diploma & AP</a>
+          </div>
+        </div>
+
+        <a href="#admissions" class="nav-item" data-nav="admissions">Admissions</a>
+        <a href="#faculty" class="nav-item" data-nav="faculty">Faculty</a>
+        <a href="#student-life" class="nav-item" data-nav="student-life">Student Life</a>
+        <a href="#gallery" class="nav-item" data-nav="gallery">Gallery</a>
+        <a href="#news" class="nav-item" data-nav="news">News</a>
+        <a href="#contact" class="nav-item" data-nav="contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="btn-icon magnetic-target" aria-label="Toggle Dark/Light Mode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button id="mobileMenuBtn" class="btn-icon mobile-only" aria-label="Toggle Mobile Menu" aria-expanded="false">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Views (SPA Router Engine) -->
+  <main id="mainContent">
+
+    <!-- ================= 1. HOME VIEW ================= -->
+    <section id="home" class="view-section active">
+      <!-- Hero Section -->
+      <div class="hero">
+        <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1920&q=80')"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-particles" id="heroParticles"></div>
+        
+        <div class="hero-content container">
+          <div class="badge-accent glass-badge reveal-scale">
+            <span class="badge-pulse"></span>
+            <i class="fa-solid fa-globe text-accent"></i> Cambridge & IB World School
+          </div>
+          <h1 class="hero-title reveal-up">Empowering Future <br><span class="gradient-text">Global Leaders</span></h1>
+          <p class="hero-subtitle reveal-up delay-1">Fostering intellect, moral character, and scientific innovation through an uncompromising standard of holistic luxury education.</p>
+          
+          <div class="hero-cta reveal-up delay-2">
+            <button class="btn btn-primary btn-magnetic ripple-btn" data-nav="admissions">
+              <span>Explore Admissions</span> <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            <button class="btn btn-glass btn-magnetic ripple-btn" data-nav="about">
+              <span>Virtual Campus Tour</span> <i class="fa-solid fa-vr-cardboard"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Floating Glass Stat Cards -->
+        <div class="hero-floating-card card-left glass-card hidden-mobile reveal-left delay-3">
+          <i class="fa-solid fa-award text-accent fa-2x"></i>
+          <div>
+            <strong>Top 1% Globally</strong>
+            <span>IB Diploma Average 38.4</span>
+          </div>
+        </div>
+        <div class="hero-floating-card card-right glass-card hidden-mobile reveal-right delay-3">
+          <i class="fa-solid fa-user-graduate text-secondary fa-2x"></i>
+          <div>
+            <strong>100% Placement</strong>
+            <span>Ivy League & Oxbridge</span>
+          </div>
+        </div>
+
+        <div class="scroll-indicator">
+          <span>Scroll to Discover</span>
+          <div class="mouse-icon"><div class="wheel"></div></div>
+        </div>
+      </div>
+
+      <!-- Animated Statistics & Progress Bars -->
+      <div class="stats-section container reveal-up">
+        <div class="stats-grid glass-card">
+          <div class="stat-item">
+            <div class="stat-number"><span class="counter" data-target="100">0</span><span class="stat-symbol">%</span></div>
+            <p>University Acceptance</p>
+            <div class="progress-bar-container"><div class="progress-fill" data-progress="100%"></div></div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number"><span class="counter" data-target="45">0</span><span class="stat-symbol">+</span></div>
+            <p>Nationalities Represented</p>
+            <div class="progress-bar-container"><div class="progress-fill" data-progress="85%"></div></div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number"><span class="counter" data-target="8">0</span><span class="stat-symbol">:1</span></div>
+            <p>Student-to-Faculty Ratio</p>
+            <div class="progress-bar-container"><div class="progress-fill" data-progress="92%"></div></div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number"><span class="counter" data-target="35">0</span><span class="stat-symbol">+</span></div>
+            <p>AP & IB Courses</p>
+            <div class="progress-bar-container"><div class="progress-fill" data-progress="78%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Programs (3D Tilt Cards) -->
+      <div class="section container">
+        <div class="section-header text-center reveal-up">
+          <span class="subheading">Academic Excellence</span>
+          <h2>Featured Curricular Pathways</h2>
+          <div class="divider"></div>
+        </div>
+        
+        <div class="grid-3">
+          <div class="card program-card tilt-card reveal-up">
+            <div class="card-img-wrapper skeleton">
+              <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=80" alt="Primary School" class="card-img" loading="lazy">
+              <span class="tag">Ages 3 - 10</span>
+            </div>
+            <div class="card-body">
+              <h3>Primary Years Programme (PYP)</h3>
+              <p>Inquiry-based learning focusing on the holistic development of the child as an active inquirer both in and outside the classroom.</p>
+              <button class="link-arrow ripple-btn mt-3" data-nav="academics">Discover PYP <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+          </div>
+
+          <div class="card program-card tilt-card reveal-up delay-1">
+            <div class="card-img-wrapper skeleton">
+              <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80" alt="Middle School" class="card-img" loading="lazy">
+              <span class="tag">Ages 11 - 16</span>
+            </div>
+            <div class="card-body">
+              <h3>Middle Years Programme (MYP)</h3>
+              <p>A challenging framework that encourages students to make intellectual connections between their studies and the real world.</p>
+              <button class="link-arrow ripple-btn mt-3" data-nav="academics">Discover MYP <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+          </div>
+
+          <div class="card program-card tilt-card reveal-up delay-2">
+            <div class="card-img-wrapper skeleton">
+              <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?auto=format&fit=crop&w=600&q=80" alt="High School" class="card-img" loading="lazy">
+              <span class="tag">Ages 16 - 18</span>
+            </div>
+            <div class="card-body">
+              <h3>IB Diploma & AP Capstone</h3>
+              <p>Rigorous pre-university courses of study designed to prepare students for academic success at top-tier global universities.</p>
+              <button class="link-arrow ripple-btn mt-3" data-nav="academics">Discover Diploma <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section Divider -->
+      <div class="svg-divider"><svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 32L120 42.7C240 53 480 75 720 74.7C960 75 1200 53 1320 42.7L1440 32V120H1320C1200 120 960 120 720 120C480 120 240 120 120 120H0V32Z" fill="var(--bg-surface)"/></svg></div>
+
+      <!-- Principal Message -->
+      <div class="section bg-light">
+        <div class="container grid-2 align-center">
+          <div class="image-wrapper reveal-left">
+            <div class="skeleton rounded-img-wrapper">
+              <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=600&q=80" alt="Head of School" class="rounded-img shadow-lg" loading="lazy">
+            </div>
+            <div class="floating-badge glass-card hover-glow">
+              <i class="fa-solid fa-quote-left badge-icon"></i>
+              <div>
+                <strong>25+ Years</strong>
+                <span>Educational Leadership</span>
+              </div>
+            </div>
+          </div>
+          <div class="content-block reveal-right">
+            <span class="subheading">Welcome from the Headmaster</span>
+            <h2>A Tradition of Innovation and Empathy</h2>
+            <p class="lead font-serif">"At St. Jude, we do not merely educate students for examinations; we prepare them for life in an increasingly interconnected, technological, and dynamic world."</p>
+            <p class="text-muted">Our faculty blends centuries-tested classical pedagogy with state-of-the-art technical research facilities. We instill a lifelong curiosity, robust moral ethics, and the leadership capacity required to drive meaningful global change.</p>
+            <div class="signature mt-4">
+              <img src="https://assets.codepen.io/1462889/sl-sig.png" alt="Signature" class="sig-img" loading="lazy">
+              <div class="sig-text">
+                <strong>Dr. Eleanor Vance, Ed.D.</strong>
+                <span>Head of School, St. Jude International</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Why Choose Us -->
+      <div class="section container">
+        <div class="section-header text-center reveal-up">
+          <span class="subheading">The St. Jude Advantage</span>
+          <h2>Why Choose Our Institution</h2>
+          <div class="divider"></div>
+        </div>
+        <div class="grid-4">
+          <div class="feature-box card reveal-up">
+            <div class="icon-circle"><i class="fa-solid fa-microscope"></i></div>
+            <h4>Advanced Labs</h4>
+            <p class="text-muted font-sm">University-grade AI, Robotics, and Biotechnology research centers available from Grade 6.</p>
+          </div>
+          <div class="feature-box card reveal-up delay-1">
+            <div class="icon-circle"><i class="fa-solid fa-earth-americas"></i></div>
+            <h4>Global Alumni Network</h4>
+            <p class="text-muted font-sm">Direct mentorship connections to Ivy League, Stanford, and Oxbridge graduates worldwide.</p>
+          </div>
+          <div class="feature-box card reveal-up delay-2">
+            <div class="icon-circle"><i class="fa-solid fa-palette"></i></div>
+            <h4>Arts Conservatory</h4>
+            <p class="text-muted font-sm">Dedicated symphony orchestra, black-box theater, and fine arts exhibition galleries.</p>
+          </div>
+          <div class="feature-box card reveal-up delay-3">
+            <div class="icon-circle"><i class="fa-solid fa-heart-pulse"></i></div>
+            <h4>Holistic Care</h4>
+            <p class="text-muted font-sm">Comprehensive mental wellness counseling, nutritional guidance, and elite athletics.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonials Slider (Custom Touch/Click Carousel) -->
+      <div class="section bg-light">
+        <div class="container">
+          <div class="section-header text-center reveal-up">
+            <span class="subheading">Community Voices</span>
+            <h2>Parent & Student Testimonials</h2>
+            <div class="divider"></div>
+          </div>
+          
+          <div class="testimonial-slider-wrapper reveal-scale">
+            <div class="testimonial-track" id="testimonialTrack">
+              
+              <!-- Slide 1 -->
+              <div class="testimonial-slide glass-card">
+                <div class="quote-icon"><i class="fa-solid fa-quote-right"></i></div>
+                <p class="testimonial-text font-serif">"The transformation in our son's intellectual curiosity since joining St. Jude has been remarkable. The balance between rigorous scientific inquiry and empathetic character development is truly unmatched."</p>
+                <div class="testimonial-author">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Parent" class="author-img" loading="lazy">
+                  <div>
+                    <strong>Lady Beatrice Kensington</strong>
+                    <span>Mother of IB Senior, Class of 2026</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 2 -->
+              <div class="testimonial-slide glass-card">
+                <div class="quote-icon"><i class="fa-solid fa-quote-right"></i></div>
+                <p class="testimonial-text font-serif">"St. Jude gave me the laboratory access and mentorship needed to publish my first computational biology paper at age 17. I arrived at Stanford feeling exceptionally well-prepared."</p>
+                <div class="testimonial-author">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="Alumnus" class="author-img" loading="lazy">
+                  <div>
+                    <strong>Arthur Pendelton III</strong>
+                    <span>Alumnus, Stanford University Scholar</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 3 -->
+              <div class="testimonial-slide glass-card">
+                <div class="quote-icon"><i class="fa-solid fa-quote-right"></i></div>
+                <p class="testimonial-text font-serif">"As an international diplomat relocating frequently, finding a school that maintained global academic standards while welcoming our daughter with genuine warmth was paramount. St. Jude exceeded every expectation."</p>
+                <div class="testimonial-author">
+                  <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=100&q=80" alt="Parent" class="author-img" loading="lazy">
+                  <div>
+                    <strong>Ambassador Mateo Silva</strong>
+                    <span>Parent of PYP Student</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+            
+            <div class="slider-controls">
+              <button class="btn-icon magnetic-target" id="prevTestimonial" aria-label="Previous Testimonial"><i class="fa-solid fa-arrow-left"></i></button>
+              <div class="slider-dots" id="sliderDots">
+                <span class="dot active" data-slide="0"></span>
+                <span class="dot" data-slide="1"></span>
+                <span class="dot" data-slide="2"></span>
+              </div>
+              <button class="btn-icon magnetic-target" id="nextTestimonial" aria-label="Next Testimonial"><i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact CTA Banner -->
+      <div class="cta-banner container reveal-up">
+        <div class="cta-content glass-card bg-gradient shadow-lg">
+          <div class="cta-text">
+            <span class="badge-accent mb-2 d-inline-block">Limited Enrollment</span>
+            <h2>Begin Your Child's Journey to Excellence</h2>
+            <p>Applications for the upcoming 2026-2027 academic year are currently being reviewed on a rolling basis.</p>
+          </div>
+          <div class="cta-btn">
+            <button class="btn btn-light btn-magnetic ripple-btn" data-nav="admissions">
+              <span>Start Application</span> <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 2. ABOUT US VIEW ================= -->
+    <section id="about" class="view-section">
+      <div class="page-header" style="background-image: url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1600&q=80')">
+        <div class="page-header-overlay"></div>
+        <div class="container text-center relative z-2">
+          <span class="subheading text-accent">Our Heritage & Mission</span>
+          <h1>About St. Jude</h1>
+          <p>Founded in 1988 upon timeless principles of integrity, scholarship, and global citizenship.</p>
+        </div>
+      </div>
+
+      <div class="section container">
+        <div class="grid-2 align-center">
+          <div class="reveal-left">
+            <span class="subheading">A Legacy of Distinction</span>
+            <h2>Educating the Whole Child Since 1988</h2>
+            <p class="lead font-serif text-primary">For over three decades, St. Jude International School has stood at the forefront of modern pedagogical innovation.</p>
+            <p class="text-muted">Starting as a boutique preparatory academy in Geneva, we have organically expanded into a world-renowned institution spanning 40 acres of pristine woodlands and award-winning architecture.</p>
+            <p class="text-muted mt-3">We believe that education must evolve alongside exponential technological progress while firmly anchoring students in immutable human ethics: empathy, intellectual humility, and service to others.</p>
+          </div>
+          
+          <!-- Interactive Timeline -->
+          <div class="timeline-container glass-card p-4 reveal-right">
+            <h3 class="mb-4"><i class="fa-solid fa-clock-rotate-left text-accent"></i> Historical Milestones</h3>
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                  <strong>1988: Foundation</strong>
+                  <p class="font-sm text-muted">Established by Sir Arthur Pendelton with an inaugural class of 42 students.</p>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                  <strong>1999: IB Accreditation</strong>
+                  <p class="font-sm text-muted">Authorized as a comprehensive International Baccalaureate World School.</p>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                  <strong>2012: Innovation Campus</strong>
+                  <p class="font-sm text-muted">Inauguration of the $45M STEM and Artificial Intelligence research wing.</p>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                  <strong>2026: Global Recognition</strong>
+                  <p class="font-sm text-muted">Ranked among the Top 5 International Schools worldwide for academic rigor.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. ACADEMICS VIEW ================= -->
+    <section id="academics" class="view-section">
+      <div class="page-header" style="background-image: url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1600&q=80')">
+        <div class="page-header-overlay"></div>
+        <div class="container text-center relative z-2">
+          <span class="subheading text-accent">Holistic Pedagogical Frameworks</span>
+          <h1>Academic Excellence</h1>
+          <p>Rigorous IB and Cambridge curricula tailored to ignite intellectual curiosity and mastery.</p>
+        </div>
+      </div>
+
+      <div class="section container">
+        <div class="grid-3">
+          <div class="card p-4 text-center tilt-card reveal-up">
+            <div class="icon-circle mx-auto mb-3"><i class="fa-solid fa-laptop-code text-primary fa-2x"></i></div>
+            <h3>Smart Classrooms</h3>
+            <p class="text-muted font-sm mt-2">Equipped with 4K holographic displays, collaborative cloud desks, and ergonomic acoustics engineered to maximize cognitive retention.</p>
+          </div>
+          <div class="card p-4 text-center tilt-card reveal-up delay-1">
+            <div class="icon-circle mx-auto mb-3"><i class="fa-solid fa-flask-vial text-primary fa-2x"></i></div>
+            <h3>Research Laboratories</h3>
+            <p class="text-muted font-sm mt-2">BSL-2 certified biology stations, particle physics simulators, and organic chemistry suites accessible for student-led research.</p>
+          </div>
+          <div class="card p-4 text-center tilt-card reveal-up delay-2">
+            <div class="icon-circle mx-auto mb-3"><i class="fa-solid fa-book-open-reader text-primary fa-2x"></i></div>
+            <h3>Pendelton Library</h3>
+            <p class="text-muted font-sm mt-2">Over 80,000 rare physical volumes complemented by direct high-speed access to JSTOR, IEEE, and Oxford digital research archives.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. ADMISSIONS VIEW ================= -->
+    <section id="admissions" class="view-section">
+      <div class="page-header" style="background-image: url('https://images.unsplash.com/photo-1606761568499-6d2451b23c66?auto=format&fit=crop&w=1600&q=80')">
+        <div class="page-header-overlay"></div>
+        <div class="container text-center relative z-2">
+          <span class="subheading text-accent">Join Our Community</span>
+          <h1>Admissions & Enrollment</h1>
+          <p>We welcome exceptional, curious students from across the globe.</p>
+        </div>
+      </div>
+
+      <div class="section container">
+        <div class="section-header text-center reveal-up">
+          <span class="subheading">Transparent Investment</span>
+          <h2>Tuition & Fee Structure (2026 - 2027)</h2>
+          <div class="divider"></div>
+        </div>
+
+        <div class="table-container shadow-lg glass-card reveal-up">
+          <table class="fee-table">
+            <thead>
+              <tr>
+                <th>Grade Level / Program</th>
+                <th>Tuition (Annual)</th>
+                <th>Boarding Fee (Optional)</th>
+                <th>Technology & Lab Fee</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Primary Years (Grades 1 - 5)</strong></td>
+                <td>$24,500 USD</td>
+                <td>$14,000 USD</td>
+                <td>$1,200 USD</td>
+              </tr>
+              <tr>
+                <td><strong>Middle School (Grades 6 - 8)</strong></td>
+                <td>$28,000 USD</td>
+                <td>$16,500 USD</td>
+                <td>$1,800 USD</td>
+              </tr>
+              <tr>
+                <td><strong>High School / IB (Grades 9 - 12)</strong></td>
+                <td>$34,000 USD</td>
+                <td>$18,000 USD</td>
+                <td>$2,500 USD</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Interactive FAQ Accordion -->
+        <div class="faq-section mt-5 reveal-up">
+          <h3 class="text-center mb-4 font-serif">Frequently Asked Questions</h3>
+          <div class="accordion">
+            <div class="accordion-item card">
+              <button class="accordion-header" aria-expanded="false">
+                <span>What is the application deadline for international boarding?</span>
+                <i class="fa-solid fa-plus accordion-icon"></i>
+              </button>
+              <div class="accordion-body">
+                <p class="text-muted font-sm">We operate on a rolling admissions basis. However, for priority consideration regarding dormitory placement and merit-based financial aid, applications must be finalized by January 31st of the intake year.</p>
+              </div>
+            </div>
+            <div class="accordion-item card">
+              <button class="accordion-header" aria-expanded="false">
+                <span>Are scholarships and financial aid available?</span>
+                <i class="fa-solid fa-plus accordion-icon"></i>
+              </button>
+              <div class="accordion-body">
+                <p class="text-muted font-sm">Yes. St. Jude is committed to socio-economic diversity. Roughly 30% of our student body receives need-based financial aid or merit scholarships awarded through the Pendelton Endowment.</p>
+              </div>
+            </div>
+            <div class="accordion-item card">
+              <button class="accordion-header" aria-expanded="false">
+                <span>What English proficiency is required for admission?</span>
+                <i class="fa-solid fa-plus accordion-icon"></i>
+              </button>
+              <div class="accordion-body">
+                <p class="text-muted font-sm">While primary grade applicants are not required to be fluent, students entering Grades 8 through 12 must demonstrate B2 to C1 proficiency on the CEFR scale via TOEFL Junior or IELTS examinations.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. FACULTY VIEW ================= -->
+    <section id="faculty" class="view-section">
+      <div class="page-header" style="background-image: url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1600&q=80')">
+        <div class="page-header-overlay"></div>
+        <div class="container text-center relative z-2">
+          <span class="subheading text-accent">World-Class Educators</span>
+          <h1>Our Distinguished Faculty</h1>
+          <p>Mentors, published researchers, and artists dedicated to student enlightenment.</p>
+        </div>
+      </div>
+
+      <div class="section container grid-4">
+        <div class="card faculty-card tilt-card reveal-up">
+          <div class="skeleton faculty-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Dr. Aris Thorne" class="faculty-img" loading="lazy">
+          </div>
+          <div class="p-3 text-center">
+            <h4>Dr. Aris Thorne</h4>
+            <span class="text-accent font-sm font-semibold">Chair of Physical Sciences</span>
+            <p class="font-sm text-muted mt-2">Ph.D. in Astrophysics, MIT. Former CERN research fellow with 14 years teaching tenure.</p>
+            <div class="social-links-sm mt-3">
+              <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+              <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card faculty-card tilt-card reveal-up delay-1">
+          <div class="skeleton faculty-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" alt="Marcus Vance" class="faculty-img" loading="lazy">
+          </div>
+          <div class="p-3 text-center">
+            <h4>Marcus Vance, M.A.</h4>
+            <span class="text-accent font-sm font-semibold">Director of Humanities</span>
+            <p class="font-sm text-muted mt-2">M.A. in Modern History, Oxford University. Published author and historical advisor.</p>
+            <div class="social-links-sm mt-3">
+              <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+              <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card faculty-card tilt-card reveal-up delay-2">
+          <div class="skeleton faculty-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80" alt="Elena Rostova" class="faculty-img" loading="lazy">
+          </div>
+          <div class="p-3 text-center">
+            <h4>Elena Rostova</h4>
+            <span class="text-accent font-sm font-semibold">Head of Fine Arts</span>
+            <p class="font-sm text-muted mt-2">Juilliard Conservatory Alumna. Former Concertmaster of the Geneva Chamber Symphony.</p>
+            <div class="social-links-sm mt-3">
+              <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+              <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card faculty-card tilt-card reveal-up delay-3">
+          <div class="skeleton faculty-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80" alt="Dr. Henrik Larson" class="faculty-img" loading="lazy">
+          </div>
+          <div class="p-3 text-center">
+            <h4>Dr. Henrik Larson</h4>
+            <span class="text-accent font-sm font-semibold">Mathematics Department</span>
+            <p class="font-sm text-muted mt-2">Ph.D. Applied Mathematics, ETH Zürich. Specialist in algorithmic geometry and logic.</p>
+            <div class="social-links-sm mt-3">
+              <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+              <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6. STUDENT LIFE VIEW ================= -->
+    <section id="student-life" class="view-section">
+      <div class="page-header" style="background-image: url('https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1600&q=80')">
+        <div class="page-header-overlay"></div>
+        <div class="container text-center relative z-2">
+          <span class="subheading text-accent">Beyond The Classroom</span>
+          <h1>Student Life & Athletics</h1>
+          <p>Cultivating character through competitive athletics, arts, and leadership guilds.</p>
+        </div>
+      </div>
+
+      <div class="section container grid-3">
+        <div class="card p-4 tilt-card reveal-up">
+          <i class="fa-solid fa-trophy text-accent fa-3x mb-3"></i>
+          <h3>Championship Athletics</h3>
+          <p class="text-muted font-sm mt-2">From competitive rowing on Lake Geneva to varsity soccer, equestrian jumping, and alpine skiing, physical fortitude is foundational to our ethos.</p>
+        </div>
+        <div class="card p-4 tilt-card reveal-up delay-1">
+          <i class="fa-solid fa-masks-theater text-accent fa-3x mb-3"></i>
+          <h3>Performing & Fine Arts</h3>
+          <p class="text-muted font-sm mt-2">Three major orchestral theatrical productions annually, alongside touring jazz ensembles, ceramics studios, and digital film production suites.</p>
+        </div>
+        <div class="card p-4 tilt-card reveal-up delay-2">
+          <i class="fa-solid fa-chess-knight text-accent fa-3x mb-3"></i>
+          <h3>40+ Student Societies</h3>
+          <p class="text-muted font-sm mt-2">Model United Nations, Debate Society, Autonomous Robotics Guild, Investment Club, and student-published literary journals.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 7. GALLERY VIEW ================= -->
+    <section id="gallery" class="view-section">
+      <div class="page-header" style="background-image: url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1600&q=80')">
+        <div class="page-header-overlay"></div>
+        <div class="container text-center relative z-2">
+          <span class="subheading text-accent">Visual Tour</span>
+          <h1>Campus Gallery</h1>
+          <p>Explore our architectural heritage and vibrant student community.</p>
+        </div>
+      </div>
+
+      <div class="section container">
+        <!-- Filter Bar -->
+        <div class="filter-buttons text-center mb-5 reveal-up">
+          <button class="btn btn-outline filter-btn active magnetic-target ripple-btn" data-filter="all">All Photos</button>
+          <button class="btn btn-outline filter-btn magnetic-target ripple-btn" data-filter="campus">Campus Architecture</button>
+          <button class="btn btn-outline filter-btn magnetic-target ripple-btn" data-filter="academics">Academic Life</button>
+          <button class="btn btn-outline filter-btn magnetic-target ripple-btn" data-filter="events">Events & Arts</button>
+        </div>
+
+        <!-- Filterable Masonry Grid -->
+        <div class="gallery-masonry" id="galleryGrid">
+          <div class="gallery-item card skeleton reveal-scale" data-category="campus">
+            <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=80" alt="Main Building Architecture" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-title">Pendelton Main Hall</span>
+              <i class="fa-solid fa-expand gallery-icon"></i>
+            </div>
+          </div>
+          <div class="gallery-item card skeleton reveal-scale delay-1" data-category="academics">
+            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80" alt="Students in Library" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-title">Collaborative Study</span>
+              <i class="fa-solid fa-expand gallery-icon"></i>
+            </div>
+          </div>
+          <div class="gallery-item card skeleton reveal-scale delay-2" data-category="events">
+            <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80" alt="Symphony Orchestra" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-title">Winter Symphony Concert</span>
+              <i class="fa-solid fa-expand gallery-icon"></i>
+            </div>
+          </div>
+          <div class="gallery-item card skeleton reveal-scale delay-3" data-category="campus">
+            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80" alt="Science Center" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-title">Innovation Science Wing</span>
+              <i class="fa-solid fa-expand gallery-icon"></i>
+            </div>
+          </div>
+          <div class="gallery-item card skeleton reveal-scale" data-category="academics">
+            <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?auto=format&fit=crop&w=800&q=80" alt="Robotics Lab" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-title">Robotics & AI Lab</span>
+              <i class="fa-solid fa-expand gallery-icon"></i>
+            </div>
+          </div>
+          <div class="gallery-item card skeleton reveal-scale delay-1" data-category="events">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" alt="Graduation Ceremony" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-title">Class of 2025 Commencement</span>
+              <i class="fa-solid fa-expand gallery-icon"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 8. NEWS & EVENTS VIEW ================= -->
+    <section id="news" class="view-section">
+      <div class="page-header" style="background-image: url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1600&q=80')">
+        <div class="page-header-overlay"></div>
+        <div class="container text-center relative z-2">
+          <span class="subheading text-accent">The St. Jude Gazette</span>
+          <h1>News & Upcoming Events</h1>
+          <p>Stay informed with institutional research, symposia, and student achievements.</p>
+        </div>
+      </div>
+
+      <div class="section container">
+        <div class="grid-3" id="newsGrid">
+          <article class="card blog-card tilt-card reveal-up">
+            <div class="skeleton blog-img-wrapper">
+              <img src="https://images.unsplash.com/photo-1564069114553-7215e1ff1890?auto=format&fit=crop&w=600&q=80" alt="Robotics Win" loading="lazy">
+              <span class="blog-date">OCT 14, 2026</span>
+            </div>
+            <div class="p-4">
+              <span class="tag mb-2">Press Release</span>
+              <h4 class="font-serif">St. Jude Robotics Team Wins Geneva Engineering Olympiad</h4>
+              <p class="font-sm text-muted mt-2">Our upper school engineering guild secured 1st place overall against 40 international academies with their autonomous water-cleanup drone...</p>
+              <a href="#news" class="link-arrow mt-3">Read Dispatch <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </article>
+
+          <article class="card blog-card tilt-card reveal-up delay-1">
+            <div class="skeleton blog-img-wrapper">
+              <img src="https://images.unsplash.com/photo-1460518451285-97d6a772450c?auto=format&fit=crop&w=600&q=80" alt="Symposium" loading="lazy">
+              <span class="blog-date">NOV 02, 2026</span>
+            </div>
+            <div class="p-4">
+              <span class="tag mb-2">Academic Symposium</span>
+              <h4 class="font-serif">Annual Humanities & AI Ethics Symposium Announced</h4>
+              <p class="font-sm text-muted mt-2">Keynote speakers will include visiting Oxford fellows and ethicists discussing the moral implications of artificial intelligence in governance...</p>
+              <a href="#news" class="link-arrow mt-3">Read Dispatch <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </article>
+
+          <article class="card blog-card tilt-card reveal-up delay-2">
+            <div class="skeleton blog-img-wrapper">
+              <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=600&q=80" alt="Concert Series" loading="lazy">
+              <span class="blog-date">DEC 10, 2026</span>
+            </div>
+            <div class="p-4">
+              <span class="tag mb-2">Fine Arts</span>
+              <h4 class="font-serif">Winter Conservatory Symphony Schedule Released</h4>
+              <p class="font-sm text-muted mt-2">Join us in the Pendelton Auditorium for an evening of classical mastery featuring compositions by Rachmaninoff, Debussy, and student composers...</p>
+              <a href="#news" class="link-arrow mt-3">Read Dispatch <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Sleek Pagination UI -->
+        <div class="pagination-ui text-center mt-5 reveal-up">
+          <button class="btn-page active" aria-label="Page 1">1</button>
+          <button class="btn-page" aria-label="Page 2">2</button>
+          <button class="btn-page" aria-label="Page 3">3</button>
+          <button class="btn-page" aria-label="Next Page"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 9. CONTACT VIEW ================= -->
+    <section id="contact" class="view-section">
+      <div class="page-header" style="background-image: url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80')">
+        <div class="page-header-overlay"></div>
+        <div class="container text-center relative z-2">
+          <span class="subheading text-accent">We Are At Your Disposal</span>
+          <h1>Contact & Inquiries</h1>
+          <p>Our admissions and administrative teams welcome private consultations.</p>
+        </div>
+      </div>
+
+      <div class="section container grid-2 align-start">
+        <div class="contact-info reveal-left">
+          <span class="subheading">Direct Communication</span>
+          <h2>Schedule a Campus Consultation</h2>
+          <p class="text-muted mb-4">We invite prospective families to tour our grounds, observe classes in session, and meet privately with our Head of Admissions.</p>
+          
+          <div class="contact-item d-flex align-center mb-4">
+            <div class="icon-circle mr-3"><i class="fa-solid fa-location-dot text-primary"></i></div>
+            <div>
+              <strong class="d-block font-serif">Campus Address:</strong>
+              <span class="text-muted font-sm">100 Pendelton Way, Geneva, CH-1201 Switzerland</span>
+            </div>
+          </div>
+
+          <div class="contact-item d-flex align-center mb-4">
+            <div class="icon-circle mr-3"><i class="fa-solid fa-phone text-primary"></i></div>
+            <div>
+              <strong class="d-block font-serif">Direct Phone Line:</strong>
+              <span class="text-muted font-sm">+41 (0) 22 555 0192 (Mon-Fri, 08:00 - 17:00 CET)</span>
+            </div>
+          </div>
+
+          <div class="contact-item d-flex align-center">
+            <div class="icon-circle mr-3"><i class="fa-solid fa-envelope text-primary"></i></div>
+            <div>
+              <strong class="d-block font-serif">Email Inquiries:</strong>
+              <span class="text-muted font-sm">admissions@stjude.edu | headmaster@stjude.edu</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modern Form with Floating Labels & Validation -->
+        <form class="contact-form glass-card p-4 shadow-lg reveal-right" id="contactForm" novalidate>
+          <h3 class="mb-4 font-serif">Transmit Inquiry</h3>
+          
+          <div class="form-group floating-label mb-4">
+            <input type="text" class="form-control" id="formName" required placeholder=" ">
+            <label for="formName">Full Name & Title (e.g., Lord / Lady / Dr.)</label>
+            <span class="error-msg">Please enter your full name.</span>
+          </div>
+
+          <div class="form-group floating-label mb-4">
+            <input type="email" class="form-control" id="formEmail" required placeholder=" ">
+            <label for="formEmail">Email Address</label>
+            <span class="error-msg">Please enter a valid email address.</span>
+          </div>
+
+          <div class="form-group mb-4">
+            <label class="select-label font-sm text-muted mb-1 d-block">Inquiry Classification</label>
+            <select class="form-control" id="formType" required>
+              <option value="admissions">General Admissions & Enrollment</option>
+              <option value="tour">Schedule Private Campus Tour</option>
+              <option value="scholarship">Financial Aid & Endowment Scholarships</option>
+              <option value="press">Media & Press Relations</option>
+            </select>
+          </div>
+
+          <div class="form-group floating-label mb-4">
+            <textarea class="form-control" id="formMessage" rows="4" required placeholder=" "></textarea>
+            <label for="formMessage">How may we assist your family?</label>
+            <span class="error-msg">Please provide inquiry details (minimum 10 characters).</span>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 btn-magnetic ripple-btn" id="submitBtn">
+            <span>Transmit Official Inquiry</span> <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Lightbox Modal for Gallery -->
+  <div id="lightbox" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Image Preview">
+    <button class="lightbox-close magnetic-target" aria-label="Close Lightbox">&times;</button>
+    <div class="lightbox-content-wrapper">
+      <img class="lightbox-content" id="lightboxImg" alt="Enlarged campus preview">
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- Floating Back To Top Button -->
+  <button id="backToTop" class="btn-floating magnetic-target" aria-label="Scroll Back To Top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <div class="brand-logo mb-3">
+          <i class="fa-solid fa-shield-halved brand-icon text-accent fa-2x mr-2"></i>
+          <span class="brand-name text-white font-serif">St. Jude International</span>
+        </div>
+        <p class="text-muted font-sm mb-4">An uncompromising global institution preparing conscientious, ethical leaders for the scientific and humanitarian challenges of tomorrow.</p>
+        <div class="social-links">
+          <a href="#" class="magnetic-target" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="magnetic-target" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" class="magnetic-target" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="magnetic-target" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="font-serif">Quick Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="#about" data-nav="about">Our Historical Heritage</a></li>
+          <li><a href="#academics" data-nav="academics">IB & Cambridge Curricula</a></li>
+          <li><a href="#admissions" data-nav="admissions">Tuition Investment</a></li>
+          <li><a href="#faculty" data-nav="faculty">Faculty Directory</a></li>
+          <li><a href="#gallery" data-nav="gallery">Campus Architecture</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="font-serif">Accreditations</h4>
+        <ul class="footer-links">
+          <li><a href="#">Cambridge Assessment International</a></li>
+          <li><a href="#">International Baccalaureate Organization</a></li>
+          <li><a href="#">Council of International Schools (CIS)</a></li>
+          <li><a href="#">New England Association (NEASC)</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="font-serif">The Gazette Newsletter</h4>
+        <p class="font-sm text-muted mb-3">Receive quarterly dispatches, academic symposia schedules, and fine arts invitations.</p>
+        <form class="newsletter-form" id="newsletterForm" novalidate>
+          <input type="email" placeholder="Enter email address..." required aria-label="Newsletter email">
+          <button type="submit" class="btn btn-accent ripple-btn" aria-label="Subscribe"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-bottom container text-center">
+      <p class="font-sm text-muted">&copy; 2026 St. Jude International School. All Rights Reserved. Engineered for Excellence by a Senior Frontend Architect.</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
